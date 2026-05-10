@@ -1,0 +1,248 @@
+:root {
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --text: #1f2937;
+    --muted: #4b5563;
+    --primary: #0f766e;
+    --primary-contrast: #ffffff;
+    --border: #d1d5db;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #f0f4f8 0%, var(--bg) 100%);
+    color: var(--text);
+    line-height: 1.6;
+}
+
+p,
+li,
+a,
+h1,
+h2,
+h3 {
+    overflow-wrap: anywhere;
+}
+
+.container {
+    width: min(1000px, 92%);
+    margin: 0 auto;
+}
+
+header {
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.nav-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.85rem 0;
+    gap: 1rem;
+}
+
+.brand {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1rem;
+    margin: 0;
+    padding: 0;
+    flex-wrap: wrap;
+}
+
+nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0.2rem 0.35rem;
+    text-decoration: none;
+    color: var(--text);
+    font-weight: 600;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    color: var(--primary);
+    outline: none;
+}
+
+nav a.active {
+    color: var(--primary);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+main {
+    padding: 2rem 0 3rem;
+}
+
+section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.3rem;
+    margin-bottom: 1rem;
+}
+
+h1,
+h2 {
+    margin-top: 0;
+    line-height: 1.2;
+}
+
+.intro {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.intro>section {
+    flex: 1 1 300px;
+    margin-bottom: 0;
+}
+
+#about,
+#contact {
+    flex: 1 1 100%;
+}
+
+.tagline {
+    color: var(--muted);
+    margin: 0.35rem 0 0;
+}
+
+.skills-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.skills-list li {
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.3rem 0.8rem;
+    background: #f9fafb;
+    font-size: 0.95rem;
+}
+
+.project {
+    padding: 0.9rem;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    background: #fcfcfd;
+    flex: 1 1 240px;
+}
+
+.project-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+}
+
+.project h3 {
+    margin: 0 0 0.35rem;
+    font-size: 1.05rem;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    text-decoration: none;
+    background: var(--primary);
+    color: var(--primary-contrast);
+    padding: 0.55rem 0.9rem;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-top: 0.4rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+}
+
+.btn:hover,
+.btn:focus-visible {
+    filter: brightness(1.05);
+    outline: none;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--primary);
+    border-color: var(--primary);
+    margin-left: 0.5rem;
+}
+
+.btn-secondary:hover,
+.btn-secondary:focus-visible {
+    background: rgba(15, 118, 110, 0.08);
+}
+
+section.reveal {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 350ms ease, transform 350ms ease;
+}
+
+section.reveal.in-view {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.95rem;
+    padding: 1rem 0 1.8rem;
+}
+
+@media (max-width: 900px) {
+    .container {
+        width: min(1000px, 94%);
+    }
+
+    .intro>section {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 700px) {
+    .nav-wrap {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    nav ul {
+        gap: 0.5rem;
+    }
+
+    .intro>section,
+    #about,
+    #contact,
+    .project {
+        flex: 1 1 100%;
+    }
+}
